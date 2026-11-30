@@ -48,12 +48,26 @@ local function convert_rocket_ingredients(variant)
     return true
 end
 
+-- Other silos (Igrys, Maraxsis, Crucible and the like) bring their own recipes for the same rocket-part.
+local function makes_rocket_part(recipe)
+    for _, result in ipairs(recipe.results or {}) do
+        if result.name == "rocket-part" and (result.type == nil or result.type == "item") then return true end
+    end
+    return false
+end
+
 if incomplete then
     local converted = false
     Recipe.get("rocket-part"):each_variant(function(variant)
         if convert_rocket_ingredients(variant) then converted = true end
     end)
     if converted then
+        -- Only once the base recipe uses incomplete parts, so salvage returns them and rocket-silo unlocks them.
+        for name, recipe in pairs(data.raw.recipe) do
+            if name ~= "rocket-part" and makes_rocket_part(recipe) then
+                Recipe.get(name):each_variant(convert_rocket_ingredients)
+            end
+        end
         Technology.get("rocket-silo"):unlock("incomplete-rocket-part")
         Validation.prototype("item", "incomplete-rocket-part")
         Validation.ingredient("rocket-part", "incomplete-rocket-part")
