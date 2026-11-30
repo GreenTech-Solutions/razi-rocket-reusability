@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.1.10
+Date: 30. 11. 2026
+  Fixes:
+    - Apply incomplete rocket parts to additional recipes that produce rocket parts,
+      including recipes supplied by other silo mods.
+    - Preserve each recipe's remaining ingredients and properties during conversion.
+---------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------
 Version: 1.1.9
 Date: 22. 10. 2026
   Graphics:

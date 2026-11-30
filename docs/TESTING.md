@@ -1,4 +1,4 @@
-# Manual acceptance tests: Factorio 2.1 / Razi Rocket Reusability 1.1.5
+# Manual acceptance tests: Factorio 2.1 / Razi Rocket Reusability 1.1.10
 
 Offline smoke tests in the repository are useful, but do **not** replace in-game testing. Use RAZI Library 1.2.0 or newer and Space Age. The original Rocket Reusability must be disabled.
 
@@ -24,6 +24,7 @@ Offline smoke tests in the repository are useful, but do **not** replace in-game
 11. With incomplete parts ON, confirm the standard 1 processor + 1 LDS substitution and unchanged rocket fuel use. With incomplete parts OFF, confirm vanilla/Muluna recipes are untouched.
 12. With **Muluna**, inspect the rocket-part recipe and research productivity effects. Verify planet-specific cost multipliers and rocket-part productivity remain effective.
 13. With other rocket-part mods, check that nonmatching extra ingredients, recipe surface conditions and module productivity settings are preserved.
+13a. With another silo mod that adds its own rocket-part recipe, confirm incomplete parts replace matching processor/low-density-structure pairs in that recipe when enabled, and leave it unchanged when disabled.
 14. Load a save from Razi Rocket Reusability 1.1.1; verify whitelisted starter packs are retained and mod-provided items, beacons and technology survive.
 15. Load a save from the original Rocket Reusability **only after backing up the save**, with the original mod disabled. Test migration manually: identical prototype names help but do not guarantee a clean Factorio mod-name transition.
 

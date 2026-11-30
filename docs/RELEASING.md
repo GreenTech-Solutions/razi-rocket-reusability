@@ -8,7 +8,7 @@ This is the **maintainer checklist**, not the public description. The ready-to-p
 | --- | --- |
 | Title | Razi Rocket Reusability |
 | Internal name / Mod Portal slug | `razi-rocket-reusability` |
-| Current source version | `1.1.9` |
+| Current source version | `1.1.10` |
 | Factorio version | `2.1` |
 | License | `MIT` |
 | Source code | https://github.com/Raziphel/razi-rocket-reusability |
